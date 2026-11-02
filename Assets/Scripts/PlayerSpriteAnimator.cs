@@ -3,17 +3,13 @@ using UnityEngine;
 [RequireComponent(typeof(SpriteRenderer))]
 public class PlayerSpriteAnimator : MonoBehaviour
 {
-    [Header("Frames per richting (sleep de gesneden sprites hierin)")]
     public Sprite[] walkDown;  
     public Sprite[] walkRight;
     public Sprite[] walkLeft;   
     public Sprite[] walkUp; 
 
-    [Header("Instellingen")]
     public float framesPerSecond = 8f;
-    [Tooltip("Hoe lang (seconden) de speler nog als 'lopend' telt na de laatste beweging. Voorkomt flikkeren.")]
     public float stopDelay = 0.1f;
-    [Tooltip("Zet aan om in de Console te zien welke richting het script detecteert.")]
     public bool debugLog = false;
 
     SpriteRenderer sr;
@@ -49,7 +45,6 @@ public class PlayerSpriteAnimator : MonoBehaviour
             {
                 currentAnim = newAnim;
                 frame = 0;
-                if (debugLog) Debug.Log("Richting: " + (newAnim == walkRight ? "rechts" : newAnim == walkLeft ? "links" : newAnim == walkUp ? "omhoog" : "omlaag"));
             }
         }
 
