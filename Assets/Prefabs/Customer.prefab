@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 1660452361215103313}
   - component: {fileID: 270418385552363871}
   - component: {fileID: 915562857635989135}
+  - component: {fileID: -1792369862921864343}
   m_Layer: 0
   m_Name: Customer
   m_TagString: Untagged
@@ -198,3 +199,20 @@ CapsuleCollider2D:
   m_Offset: {x: 0.008061409, y: 0.23635106}
   m_Size: {x: 0.46481642, y: 0.47270212}
   m_Direction: 0
+--- !u!114 &-1792369862921864343
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1987152338368990623}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 125c8375bd0046d49bd6dd629ae8f9c3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CustomerOrder
+  interactionPoint: {fileID: 0}
+  interactionDistance: 1.5
+  firstProduct: 0
+  secondProduct: 2
+  maxPatience: 60

@@ -23,47 +23,70 @@ public class PlayerInteraction : MonoBehaviour
         if (!Input.GetKeyDown(KeyCode.Space))
             return;
 
-        // Le joueur porte un aliment
         if (foodCarrier.HasFood)
         {
-            // Essayer de livrer au client
-            if (customerSpawner != null)
-            {
-                CustomerOrder customer =
-                    customerSpawner.CurrentCustomer;
+            // Deliver to a nearby customer
+            CustomerOrder target = FindNearbyCustomer();
 
-                if (customer != null)
-                {
-                    if (customer.TryDeliver(foodCarrier))
-                        return;
-                }
+            if (target != null)
+            {
+                if (target.TryDeliver(foodCarrier))
+                    return;
             }
 
-            // Sinon essayer de jeter à la poubelle
+            // Discard food if near the trash station
             if (trashStation != null)
-            {
                 trashStation.TryDiscard(foodCarrier);
-            }
 
             return;
         }
 
-        // Le joueur a les mains vides
-        if (burgerStation != null)
-        {
-            if (burgerStation.TryPrepare(foodCarrier))
-                return;
-        }
+        // Prepare food
+        if (burgerStation != null &&
+            burgerStation.TryPrepare(foodCarrier))
+            return;
 
-        if (friesStation != null)
-        {
-            if (friesStation.TryPrepare(foodCarrier))
-                return;
-        }
+        if (friesStation != null &&
+            friesStation.TryPrepare(foodCarrier))
+            return;
 
         if (milkshakeStation != null)
-        {
             milkshakeStation.TryPrepare(foodCarrier);
+    }
+
+    private CustomerOrder FindNearbyCustomer()
+    {
+        if (customerSpawner == null ||
+            foodCarrier.CarriedItem == null)
+            return null;
+
+        CustomerOrder nearest = null;
+        float bestDistance = float.MaxValue;
+
+        FoodType type =
+            foodCarrier.CarriedItem.foodType;
+
+        foreach (CustomerOrder customer
+                 in customerSpawner.ActiveCustomers)
+        {
+            if (customer == null ||
+                customer.interactionPoint == null ||
+                !customer.IsProductNeeded(type))
+                continue;
+
+            float distance = Vector2.Distance(
+                transform.position,
+                customer.interactionPoint.position
+            );
+
+            if (distance <= customer.interactionDistance &&
+                distance < bestDistance)
+            {
+                nearest = customer;
+                bestDistance = distance;
+            }
         }
+
+        return nearest;
     }
 }

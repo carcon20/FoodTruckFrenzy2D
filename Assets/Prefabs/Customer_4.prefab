@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 3441706141008923435}
   - component: {fileID: 6200179687834951862}
   m_Layer: 0
-  m_Name: Customer_branch
+  m_Name: Customer_4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -50,6 +50,7 @@ MonoBehaviour:
   interactionDistance: 1.5
   firstProduct: 0
   secondProduct: 2
+  maxPatience: 60
 --- !u!212 &6200179687834951862
 SpriteRenderer:
   serializedVersion: 3
@@ -99,7 +100,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 20
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -8441996507142198957, guid: 5562f115967e24d15bf2580f1262b755, type: 3}
+  m_Sprite: {fileID: -8972018618619483927, guid: 5b436843b18d8419f8742cd08fa4dad8, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
