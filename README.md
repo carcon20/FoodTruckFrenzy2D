@@ -1,3 +1,6 @@
+# Food Truck Frenzy
+### A 2D cooking game developed in Unity
+
 In this project we create a cooking game in Unity, where the player works together with an AI employee to run a food truck.  
 
 Customers arrive, order food, and wait to be served. The player and the employee must prepare meals and deliver them before the customers lose patience. The goal is to complete as many orders as possible during a shift.  
