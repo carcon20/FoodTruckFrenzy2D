@@ -46,7 +46,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 125c8375bd0046d49bd6dd629ae8f9c3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CustomerOrder
-  interactionPoint: {fileID: 7000587152371719947, guid: 114495b7fbad67446abfa395089972fa, type: 3}
+  interactionPoint: {fileID: 2428702840764928973}
   interactionDistance: 1.5
   firstProduct: 0
   secondProduct: 2

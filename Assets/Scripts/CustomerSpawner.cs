@@ -11,6 +11,12 @@ public class CustomerSpawner : MonoBehaviour
     [Header("Waiting Positions")]
     public Transform[] customerSlots;
 
+    // If assigned, the slots are spread evenly along
+    // the width of this counter at the start of the game,
+    // so customers always stand in front of it.
+    // Each slot keeps its own Y position.
+    public SpriteRenderer counter;
+
     [Header("Spawn Settings")]
     public int maxCustomers = 3;
     public float spawnInterval = 10f;
@@ -22,9 +28,13 @@ public class CustomerSpawner : MonoBehaviour
     [Header("Order Settings")]
     public int minProducts = 1;
     public int maxProducts = 3;
+    // Chance that an item repeats one already in the order.
+    [Range(0f, 1f)]
+    public float duplicateChance = 0.3f;
 
     [Header("Game Manager")]
     public GameManager gameManager;
+    public CleaningStation cleaningStation;
 
     private readonly List<CustomerOrder> customers =
         new List<CustomerOrder>();
@@ -43,7 +53,40 @@ public class CustomerSpawner : MonoBehaviour
 
     private void Start()
     {
+        AlignSlotsToCounter();
         StartCoroutine(SpawnLoop());
+    }
+
+    // Divide the counter into equal parts and put
+    // one slot in the middle of each part.
+    private void AlignSlotsToCounter()
+    {
+        if (counter == null ||
+            customerSlots == null ||
+            customerSlots.Length == 0)
+            return;
+
+        Bounds bounds = counter.bounds;
+        int count = customerSlots.Length;
+
+        for (int i = 0; i < count; i++)
+        {
+            Transform slot = customerSlots[i];
+
+            if (slot == null)
+                continue;
+
+            float t = (i + 0.5f) / count;
+
+            Vector3 position = slot.position;
+            position.x = Mathf.Lerp(
+                bounds.min.x,
+                bounds.max.x,
+                t
+            );
+
+            slot.position = position;
+        }
     }
 
     private IEnumerator SpawnLoop()
@@ -111,27 +154,11 @@ public class CustomerSpawner : MonoBehaviour
             maxCount + 1
         );
 
-        // Three different products, no duplicates
-        List<FoodType> availableFoods = new List<FoodType>
-        {
-            FoodType.Burger,
-            FoodType.Fries,
-            FoodType.Milkshake
-        };
+        FoodType[] products = PickProducts();
 
-        // Shuffle products
-        for (int i = availableFoods.Count - 1; i > 0; i--)
-        {
-            int randomIndex = Random.Range(0, i + 1);
-
-            FoodType temp = availableFoods[i];
-            availableFoods[i] = availableFoods[randomIndex];
-            availableFoods[randomIndex] = temp;
-        }
-
-        FoodType first = availableFoods[0];
-        FoodType second = availableFoods[1];
-        FoodType third = availableFoods[2];
+        FoodType first = products[0];
+        FoodType second = products[1];
+        FoodType third = products[2];
 
         // Random patience
         float patience = Random.Range(
@@ -173,6 +200,40 @@ public class CustomerSpawner : MonoBehaviour
         return -1;
     }
 
+    // Picks three products. Each product after the first has a
+    // duplicateChance of repeating an item already in the order;
+    // otherwise it is an item that isn't in the order yet.
+    private FoodType[] PickProducts()
+    {
+        List<FoodType> unused = new List<FoodType>
+        {
+            FoodType.Burger,
+            FoodType.Fries,
+            FoodType.Milkshake
+        };
+
+        List<FoodType> picked = new List<FoodType>();
+
+        for (int i = 0; i < 3; i++)
+        {
+            bool repeat = picked.Count > 0 &&
+                          (unused.Count == 0 || Random.value < duplicateChance);
+
+            if (repeat)
+            {
+                picked.Add(picked[Random.Range(0, picked.Count)]);
+            }
+            else
+            {
+                int index = Random.Range(0, unused.Count);
+                picked.Add(unused[index]);
+                unused.RemoveAt(index);
+            }
+        }
+
+        return picked.ToArray();
+    }
+
     public void CustomerFinished(
         CustomerOrder customer,
         bool served)
@@ -184,6 +245,8 @@ public class CustomerSpawner : MonoBehaviour
         if (served)
         {
             CompletedOrders++;
+            if (cleaningStation != null)
+                cleaningStation.AddDirtyPlate();
 
             float waitTime =
                 customer.maxPatience -

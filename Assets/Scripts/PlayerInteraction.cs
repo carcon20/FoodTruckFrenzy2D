@@ -8,6 +8,7 @@ public class PlayerInteraction : MonoBehaviour
     public FriesStation friesStation;
     public MilkshakeStation milkshakeStation;
     public TrashStation trashStation;
+    public CleaningStation cleaningStation;
 
     public CustomerSpawner customerSpawner;
 
@@ -40,6 +41,10 @@ public class PlayerInteraction : MonoBehaviour
 
             return;
         }
+
+        // Clean a plate when standing at the cleaning station.
+        if (cleaningStation != null && cleaningStation.TryStartCleaning(foodCarrier))
+            return;
 
         // Prepare food
         if (burgerStation != null &&
