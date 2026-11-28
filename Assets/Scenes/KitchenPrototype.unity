@@ -164,7 +164,8 @@ MonoBehaviour:
   minPatience: 20
   maxPatience: 30
   minProducts: 1
-  maxProducts: 1
+  maxProducts: 3
+  duplicateChance: 0.3
   gameManager: {fileID: 1809313304}
   cleaningStation: {fileID: 1798621169}
 --- !u!4 &70964349
