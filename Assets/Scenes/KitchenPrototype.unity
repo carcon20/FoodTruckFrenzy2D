@@ -5159,6 +5159,10 @@ PrefabInstance:
       propertyPath: m_Offset.y
       value: 0.25474375
       objectReference: {fileID: 0}
+    - target: {fileID: 5080119225917219197, guid: 00091165b0de945f2a300162f9800a00, type: 3}
+      propertyPath: m_IsTrigger
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5544357455599920872, guid: 00091165b0de945f2a300162f9800a00, type: 3}
       propertyPath: m_LocalScale.x
       value: 1.5

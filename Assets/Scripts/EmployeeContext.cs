@@ -104,16 +104,33 @@ public class EmployeeContext : MonoBehaviour
 
     // ===== Cleaning =====
 
-    // Are there dirty plates, and are our hands free?
+    // Are there dirty plates, and no customers?
     public bool NeedsCleaning()
     {
-        return cleaningStation != null
-            && cleaningStation.interactionPoint != null
-            && cleaningStation.DirtyPlates > 0
-            && !Carrier.HasFood;
+        if (cleaningStation == null ||
+            cleaningStation.interactionPoint == null ||
+            cleaningStation.DirtyPlates <= 0 ||
+            Carrier.HasFood)
+            return false;
+
+        // Station full: cleaning is the only way forward.
+        if (cleaningStation.IsBlocking)
+            return true;
+
+        // Otherwise only in spare time: when no customer
+        // needs anything the employee could cook.
+        return !HasCookWork();
     }
 
-    public Vector3 CleaningPosition
+    // Is there anything the employee could cook right now?
+    public bool HasCookWork()
+    {
+        CustomerOrder customer;
+        FoodType food;
+        return ChooseCookTask(out customer, out food);
+    }
+
+        public Vector3 CleaningPosition
     {
         get { return cleaningStation.interactionPoint.position; }
     }
