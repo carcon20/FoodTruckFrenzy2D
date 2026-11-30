@@ -50,6 +50,14 @@ MonoBehaviour:
   interactionDistance: 1.5
   firstProduct: 0
   secondProduct: 2
+  thirdProduct: 2
+  productCount: 2
+  maxPatience: 60
+  burgerIcon: {fileID: 21300000, guid: 39a88929d6cb44217b62099f855625a7, type: 3}
+  friesIcon: {fileID: -2948555881439825034, guid: b7e4ef4877faf6c45be74d6a815793d9, type: 3}
+  milkshakeIcon: {fileID: -677975870149598255, guid: 447cf840bc4df514091a58de544b79d4, type: 3}
+  iconSize: 28
+  cardGapAboveHead: 6
 --- !u!212 &6200179687834951862
 SpriteRenderer:
   serializedVersion: 3
