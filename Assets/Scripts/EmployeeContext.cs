@@ -102,6 +102,15 @@ public class EmployeeContext : MonoBehaviour
             && GetAvailableWork(TargetCustomer, TargetFood) > 0;
     }
 
+    // Keeps the delivery going if there is still another customer who needs the item.
+    public bool KeepDeliveryTarget()
+    {
+        if (IsDeliveryValid())
+            return true;
+
+        return FindCustomerForFood();
+    }
+
     // ===== Cleaning =====
 
     // Are there dirty plates, and no customers?

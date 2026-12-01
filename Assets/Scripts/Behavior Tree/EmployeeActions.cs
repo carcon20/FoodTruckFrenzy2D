@@ -111,12 +111,12 @@ public class FindCustomerForFoodAction : EmployeeAction
 }
 
 [Action("FoodTruck/WalkToCustomer")]
-[Help("Walks to the picked customer. Fails if they left or no longer need the item.")]
+[Help("Walks to the picked customer. Switches to another customer if needed. Fails if nobody needs the item.")]
 public class WalkToCustomerAction : EmployeeAction
 {
     public override TaskStatus OnUpdate()
     {
-        if (ctx == null || !ctx.IsDeliveryValid())
+        if (ctx == null || !ctx.KeepDeliveryTarget())
             return TaskStatus.FAILED;
 
         bool arrived = ctx.StepTowards(
@@ -133,8 +133,13 @@ public class DeliverFoodAction : EmployeeAction
 {
     public override TaskStatus OnUpdate()
     {
-        if (ctx == null || !ctx.IsDeliveryValid())
+        if (ctx == null || !ctx.KeepDeliveryTarget())
             return TaskStatus.FAILED;
+
+        // If the target changed at the last moment,
+        // walk to the new customer first.
+        if (!ctx.StepTowards(ctx.TargetCustomer.interactionPoint.position))
+            return TaskStatus.RUNNING;
 
         bool delivered = ctx.TargetCustomer.TryDeliver(ctx.Carrier);
 
