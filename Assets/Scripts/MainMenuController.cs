@@ -1,66 +1,56 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class MainMenuController : MonoBehaviour
 {
-    public Button easyButton;
-    public Button mediumButton;
-    public Button hardButton;
+    public Slider customerSlider;
+    public TMP_Text customerCountText;
 
-    public static int SelectedDifficulty { get; private set; } = 1;
+    public static int SelectedCustomerCount { get; private set; } = 1;
 
     private void Start()
     {
-        SelectDifficulty(SelectedDifficulty);
-    }
-
-    public void SelectEasy()
-    {
-        SelectDifficulty(0);
-    }
-
-    public void SelectMedium()
-    {
-        SelectDifficulty(1);
-    }
-
-    public void SelectHard()
-    {
-        SelectDifficulty(2);
-    }
-
-    private void SelectDifficulty(int difficulty)
-    {
-        SelectedDifficulty = difficulty;
-
-        UpdateButton(easyButton, difficulty == 0);
-        UpdateButton(mediumButton, difficulty == 1);
-        UpdateButton(hardButton, difficulty == 2);
-    }
-
-    private void UpdateButton(Button button, bool selected)
-    {
-        if (button == null)
+        if (customerSlider == null)
             return;
 
-        Color color = selected
-            ? new Color32(105, 145, 85, 255)
-            : new Color32(185, 71, 53, 255);
+        customerSlider.minValue = 1;
+        customerSlider.maxValue = 3;
+        customerSlider.wholeNumbers = true;
+        customerSlider.SetValueWithoutNotify(SelectedCustomerCount);
 
-        ColorBlock colors = button.colors;
-        colors.normalColor = color;
-        colors.highlightedColor = color * 1.1f;
-        colors.selectedColor = color;
-        colors.pressedColor = color * 0.85f;
-        button.colors = colors;
+        customerSlider.onValueChanged.AddListener(UpdateCustomerCount);
 
-        button.image.color = Color.white;
+        UpdateCustomerCount(customerSlider.value);
+    }
+
+    private void UpdateCustomerCount(float value)
+    {
+        SelectedCustomerCount = Mathf.Clamp(
+            Mathf.RoundToInt(value), 1, 3
+        );
+
+        if (customerCountText != null)
+        {
+            customerCountText.text =
+                "Customers at once: " + SelectedCustomerCount;
+        }
     }
 
     public void StartGame()
     {
         Time.timeScale = 1f;
         SceneManager.LoadScene("KitchenPrototype");
+    }
+
+    private void OnDestroy()
+    {
+        if (customerSlider != null)
+        {
+            customerSlider.onValueChanged.RemoveListener(
+                UpdateCustomerCount
+            );
+        }
     }
 }

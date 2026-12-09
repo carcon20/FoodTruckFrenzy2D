@@ -129,6 +129,7 @@ GameObject:
   m_Component:
   - component: {fileID: 70964349}
   - component: {fileID: 70964348}
+  - component: {fileID: 70964350}
   m_Layer: 0
   m_Name: CustomerSpawner
   m_TagString: Untagged
@@ -187,6 +188,18 @@ Transform:
   - {fileID: 558593618}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &70964350
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 70964347}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6316ed6dff6f431f85407a96d61cf67, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CustomerLimitSettings
 --- !u!1 &87898251
 GameObject:
   m_ObjectHideFlags: 0
@@ -4927,6 +4940,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1809313303}
   - component: {fileID: 1809313304}
+  - component: {fileID: 1809313305}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -4965,6 +4979,26 @@ MonoBehaviour:
   maxPatienceBonus: 50
   panelWidth: 175
   panelMargin: 12
+--- !u!114 &1809313305
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1809313302}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27fc1a896a44740ce87cd30d09c84b02, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LevelController
+  gameManager: {fileID: 1809313304}
+  customerSpawner: {fileID: 70964348}
+  cleaningStation: {fileID: 1798621169}
+  firstLevelGoal: 5
+  extraCustomersPerLevel: 3
+  cleaningUnlockLevel: 3
+  harderThreshold: 0.9
+  easierThreshold: 0.7
 --- !u!1 &1965063540
 GameObject:
   m_ObjectHideFlags: 0

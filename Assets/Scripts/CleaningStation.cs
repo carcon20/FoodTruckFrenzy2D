@@ -23,19 +23,47 @@ public class CleaningStation : MonoBehaviour, StationProgress
     public float counterWidth = 110f;
     public float counterOffsetY = 1.2f;
 
+    public bool CleaningUnlocked { get; private set; } = true;
+    public int DirtyPlates { get; private set; }
+    public bool IsBusy { get; private set; }
+    public float Progress { get; private set; }
+    public bool IsBlocking { get; private set; }
+
     private readonly List<GameObject> plateStack =
         new List<GameObject>();
 
     private int platesBeingCleaned;
     private GUIStyle counterStyle;
 
-    public int DirtyPlates { get; private set; }
-    public bool IsBusy { get; private set; }
-    public float Progress { get; private set; }
-    public bool IsBlocking { get; private set; }
+    public void SetCleaningUnlocked(bool unlocked)
+    {
+        CleaningUnlocked = unlocked;
+
+        if (!unlocked)
+        {
+            StopAllCoroutines();
+
+            DirtyPlates = 0;
+            IsBusy = false;
+            Progress = 0f;
+            IsBlocking = false;
+            platesBeingCleaned = 0;
+
+            foreach (GameObject plate in plateStack)
+            {
+                if (plate != null)
+                    Destroy(plate);
+            }
+
+            plateStack.Clear();
+        }
+    }
 
     public void AddDirtyPlate()
     {
+        if (!CleaningUnlocked)
+            return;
+
         DirtyPlates++;
 
         if (DirtyPlates >= maxPlates && !IsBlocking)
@@ -47,7 +75,7 @@ public class CleaningStation : MonoBehaviour, StationProgress
 
     public bool TryStartCleaning(FoodCarrier character)
     {
-        if (IsBusy || DirtyPlates <= 0 ||
+        if (!CleaningUnlocked || IsBusy || DirtyPlates <= 0 ||
             character == null || character.HasFood ||
             interactionPoint == null)
         {
@@ -75,7 +103,11 @@ public class CleaningStation : MonoBehaviour, StationProgress
 
         Debug.Log("Cleaning " + platesToClean + " plates...");
 
-        float duration = cleanTimePerPlate * platesToClean;
+        float duration = Mathf.Max(
+            0.01f,
+            cleanTimePerPlate * platesToClean
+        );
+
         float elapsed = 0f;
         Progress = 0f;
 
@@ -86,7 +118,7 @@ public class CleaningStation : MonoBehaviour, StationProgress
             yield return null;
         }
 
-        if (character != null &&
+        if (character != null && interactionPoint != null &&
             Vector2.Distance(
                 character.transform.position,
                 interactionPoint.position
@@ -109,7 +141,8 @@ public class CleaningStation : MonoBehaviour, StationProgress
 
     private void Update()
     {
-        UpdatePlateStack();
+        if (CleaningUnlocked)
+            UpdatePlateStack();
     }
 
     private int VisiblePlates()
@@ -137,7 +170,6 @@ public class CleaningStation : MonoBehaviour, StationProgress
         while (plateStack.Count > wanted)
         {
             int last = plateStack.Count - 1;
-
             Destroy(plateStack[last]);
             plateStack.RemoveAt(last);
         }
@@ -160,9 +192,7 @@ public class CleaningStation : MonoBehaviour, StationProgress
             / stackPoint.lossyScale.x;
 
         plate.transform.localScale = new Vector3(
-            scale,
-            scale,
-            1f
+            scale, scale, 1f
         );
 
         float wobble = Mathf.Sin(index * 12.9898f)
@@ -176,6 +206,9 @@ public class CleaningStation : MonoBehaviour, StationProgress
 
     private void OnGUI()
     {
+        if (!CleaningUnlocked)
+            return;
+
         Camera cam = Camera.main;
 
         if (cam == null)
@@ -262,11 +295,7 @@ public class CleaningStation : MonoBehaviour, StationProgress
             if (fill > 0f)
             {
                 DrawRect(
-                    new Rect(
-                        x + 8,
-                        y + 26,
-                        barWidth * fill,
-                        5),
+                    new Rect(x + 8, y + 26, barWidth * fill, 5),
                     blue
                 );
             }
